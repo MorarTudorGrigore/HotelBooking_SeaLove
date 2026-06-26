@@ -1,0 +1,55 @@
+﻿@model HotelBooking.ViewModels.ReservationCreateViewModel
+
+@{
+    ViewData["Title"] = "Rezervare";
+}
+
+<h1 class="mb-4">Rezervare cameră</h1>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <h4>@Model.RoomName</h4>
+        <p><strong>Preț pe noapte:</strong> @Model.PricePerNight.ToString("0.00") lei</p>
+        <p><strong>Capacitate maximă:</strong> @Model.Capacity persoane</p>
+
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+
+            <input asp-for="RoomId" type="hidden" />
+            <input asp-for="RoomName" type="hidden" />
+            <input asp-for="PricePerNight" type="hidden" />
+            <input asp-for="Capacity" type="hidden" />
+
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="CheckInDate" class="form-label"></label>
+                <input asp-for="CheckInDate" class="form-control" />
+                <span asp-validation-for="CheckInDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="CheckOutDate" class="form-label"></label>
+                <input asp-for="CheckOutDate" class="form-control" />
+                <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NumberOfGuests" class="form-label"></label>
+                <input asp-for="NumberOfGuests" class="form-control" />
+                <span asp-validation-for="NumberOfGuests" class="text-danger"></span>
+            </div>
+
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <button type="submit" class="btn btn-primary">Confirmă rezervarea</button>
+            <a asp-controller="Rooms" asp-action="Details" asp-route-id="@Model.RoomId" class="btn btn-secondary">
+                Înapoi
+            </a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

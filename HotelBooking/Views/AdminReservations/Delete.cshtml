@@ -1,0 +1,52 @@
+﻿@model HotelBooking.Models.Reservation
+@using HotelBooking.Models
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Șterge rezervare";
+}
+
+<h2 class="mb-4 text-danger">Șterge rezervare</h2>
+
+<div class="alert alert-warning">
+    Ești sigur că vrei să ștergi această rezervare?
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Client:</strong> @Model.User?.FirstName @Model.User?.LastName</p>
+        <p><strong>Email:</strong> @Model.User?.Email</p>
+        <p><strong>Cameră:</strong> @Model.Room?.Name</p>
+        <p><strong>Tip cameră:</strong> @Model.Room?.RoomTypeNavigation?.Name</p>
+        <p><strong>Check-in:</strong> @Model.CheckInDate.ToString("dd.MM.yyyy")</p>
+        <p><strong>Check-out:</strong> @Model.CheckOutDate.ToString("dd.MM.yyyy")</p>
+        <p><strong>Persoane:</strong> @Model.NumberOfGuests</p>
+        <p><strong>Total:</strong> @Model.TotalPrice.ToString("0.00") RON</p>
+        <p>
+            <strong>Status:</strong>
+            @if (Model.Status == ReservationStatus.Pending)
+            {
+                <span class="badge bg-warning text-dark">În așteptarea plății</span>
+            }
+            else if (Model.Status == ReservationStatus.Confirmed)
+            {
+                <span class="badge bg-success">Confirmată</span>
+            }
+            else if (Model.Status == ReservationStatus.Completed)
+            {
+                <span class="badge bg-primary">Finalizată</span>
+            }
+            else
+            {
+                <span class="badge bg-danger">Anulată</span>
+            }
+        </p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post" class="mt-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmă ștergerea</button>
+    <a asp-action="Index" class="btn btn-secondary">Renunță</a>
+</form>

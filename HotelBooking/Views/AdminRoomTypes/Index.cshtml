@@ -1,0 +1,55 @@
+﻿@model IEnumerable<HotelBooking.Models.RoomType>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Administrare tipuri camere";
+}
+
+<h2 class="mb-4">Administrare tipuri camere</h2>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">@TempData["SuccessMessage"]</div>
+}
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-success">Adaugă tip cameră</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nu există tipuri de camere în sistem.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nume</th>
+                <th>Descriere</th>
+                <th>Număr camere</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var roomType in Model)
+            {
+                <tr>
+                    <td>@roomType.Id</td>
+                    <td>@roomType.Name</td>
+                    <td>@roomType.Description</td>
+                    <td>@roomType.Rooms.Count</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@roomType.Id" class="btn btn-sm btn-warning me-1">Editează</a>
+                        <a asp-action="Delete" asp-route-id="@roomType.Id" class="btn btn-sm btn-danger">Șterge</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

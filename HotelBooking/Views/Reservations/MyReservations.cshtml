@@ -1,0 +1,152 @@
+﻿@model IEnumerable<HotelBooking.Models.Reservation>
+@using HotelBooking.Models
+
+@{
+    ViewData["Title"] = "Rezervările mele";
+}
+
+<div class="container mt-5" style="max-width: 1100px;">
+    <div class="mb-5">
+        <h2 style="font-weight:300; letter-spacing:1px;">Rezervările mele</h2>
+        <div style="width:40px; height:2px; background:#8B6E4E; margin-top:0.5rem;"></div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <div style="font-size:3rem; margin-bottom:1rem;">🛏️</div>
+            <h5 style="font-weight:300; color:#888;">Nu ai încă nicio rezervare.</h5>
+            <p class="text-muted" style="font-size:0.9rem;">
+                Explorează camerele noastre și fă prima ta rezervare.
+            </p>
+            <a asp-controller="Rooms" asp-action="Index"
+               class="btn mt-3"
+               style="background:#8B6E4E; color:#fff; letter-spacing:1.5px; font-size:0.82rem; text-transform:uppercase; border-radius:2px; padding:10px 28px;">
+                Explorează camere
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var reservation in Model)
+            {
+                <div class="col-md-6">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius:4px; overflow:hidden;">
+
+                        @if (!string.IsNullOrEmpty(reservation.Room?.ImageUrl))
+                        {
+                            <img src="@reservation.Room.ImageUrl"
+                                 alt="@reservation.Room.Name"
+                                 style="height:180px; object-fit:cover; width:100%;" />
+                        }
+
+                        <div class="card-body p-4">
+                            <div class="d-flex justify-content-between align-items-start mb-3">
+                                <div>
+                                    @if (reservation.Room?.RoomTypeNavigation != null)
+                                    {
+                                        <p style="font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:#8B6E4E; font-weight:600; margin-bottom:2px;">
+                                            @reservation.Room.RoomTypeNavigation.Name
+                                        </p>
+                                    }
+                                    <h5 style="font-weight:400; margin-bottom:0;">@reservation.Room?.Name</h5>
+                                </div>
+                                <div>
+                                    @if (reservation.Status == ReservationStatus.Pending)
+                                    {
+                                        <span class="badge bg-warning text-dark">În așteptarea plății</span>
+                                    }
+                                    else if (reservation.Status == ReservationStatus.Confirmed)
+                                    {
+                                        <span class="badge bg-success">Confirmată</span>
+                                    }
+                                    else if (reservation.Status == ReservationStatus.Completed)
+                                    {
+                                        <span class="badge bg-primary">Finalizată</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge bg-danger">Anulată</span>
+                                    }
+                                </div>
+                            </div>
+
+                            <div class="row g-2 mb-3" style="font-size:0.85rem;">
+                                <div class="col-6">
+                                    <div class="p-2 bg-light rounded-2 text-center">
+                                        <div style="font-size:0.7rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Check-in</div>
+                                        <div style="font-weight:500;">@reservation.CheckInDate.ToString("dd.MM.yyyy")</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 bg-light rounded-2 text-center">
+                                        <div style="font-size:0.7rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Check-out</div>
+                                        <div style="font-weight:500;">@reservation.CheckOutDate.ToString("dd.MM.yyyy")</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 bg-light rounded-2 text-center">
+                                        <div style="font-size:0.7rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Persoane</div>
+                                        <div style="font-weight:500;">@reservation.NumberOfGuests</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="p-2 bg-light rounded-2 text-center">
+                                        <div style="font-size:0.7rem; color:#888; text-transform:uppercase; letter-spacing:1px;">Total</div>
+                                        <div style="font-weight:500; color:#8B6E4E;">@reservation.TotalPrice.ToString("0.00") RON</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            @if (reservation.Status == ReservationStatus.Pending)
+                            {
+                                <div class="d-flex gap-2">
+                                    <a asp-action="Checkout"
+                                       asp-route-reservationId="@reservation.Id"
+                                       class="btn btn-sm flex-grow-1"
+                                       style="background:#8B6E4E; color:#fff; font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; border-radius:2px;">
+                                        Continuă plata
+                                    </a>
+                                    <form asp-action="Cancel" method="post">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@reservation.Id" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger"
+                                                style="font-size:0.78rem; border-radius:2px;">
+                                            Anulează
+                                        </button>
+                                    </form>
+                                </div>
+                            }
+                            else if (reservation.Status == ReservationStatus.Confirmed)
+                            {
+                                <form asp-action="Cancel" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@reservation.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger w-100"
+                                            style="font-size:0.78rem; border-radius:2px;">
+                                        Anulează rezervarea
+                                    </button>
+                                </form>
+                            }
+                            else if (reservation.Status == ReservationStatus.Completed)
+                            {
+                                <a asp-controller="Reviews"
+                                   asp-action="Create"
+                                   asp-route-roomId="@reservation.RoomId"
+                                   class="btn btn-sm w-100"
+                                   style="background:#8B6E4E; color:#fff; font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; border-radius:2px;">
+                                    Scrie o recenzie
+                                </a>
+                            }
+                            else
+                            {
+                                <p class="text-muted mb-0" style="font-size:0.82rem;">Rezervare anulată</p>
+                            }
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>

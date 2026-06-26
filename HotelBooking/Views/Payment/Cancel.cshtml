@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Plată anulată";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="alert alert-warning">
+        Plata a fost anulată. Rezervarea a rămas în așteptarea plății.
+    </div>
+
+    <a asp-controller="Reservations" asp-action="MyReservations" class="btn btn-primary">
+        Vezi rezervările mele
+    </a>
+</div>

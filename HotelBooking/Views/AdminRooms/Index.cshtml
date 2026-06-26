@@ -1,0 +1,75 @@
+﻿@model IEnumerable<HotelBooking.Models.Room>
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Administrare camere";
+}
+
+<h2 class="mb-4">Administrare camere</h2>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-success">Adaugă cameră</a>
+</div>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nu există camere în sistem.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Nume</th>
+                <th>Tip cameră</th>
+                <th>Preț / noapte</th>
+                <th>Capacitate</th>
+                <th>Disponibilă</th>
+                <th>Imagine</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var room in Model)
+            {
+                <tr>
+                    <td>@room.Id</td>
+                    <td>@room.Name</td>
+                    <td>@room.RoomTypeNavigation?.Name</td>
+                    <td>@room.PricePerNight.ToString("0.00") RON</td>
+                    <td>@room.Capacity</td>
+                    <td>
+                        @if (room.IsAvailable)
+                        {
+                            <span class="badge bg-success">Da</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Nu</span>
+                        }
+                    </td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(room.ImageUrl))
+                        {
+                            <span class="text-success">Da</span>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Nu</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@room.Id" class="btn btn-sm btn-warning me-1">Editează</a>
+                        <a asp-action="Delete" asp-route-id="@room.Id" class="btn btn-sm btn-danger">Șterge</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

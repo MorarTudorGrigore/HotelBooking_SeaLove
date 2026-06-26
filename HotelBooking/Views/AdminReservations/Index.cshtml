@@ -1,0 +1,96 @@
+﻿@model IEnumerable<HotelBooking.Models.Reservation>
+@using HotelBooking.Models
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Administrare rezervări";
+}
+
+<h2 class="mb-4">Administrare rezervări</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-info">Nu există rezervări în sistem.</div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Client</th>
+                <th>Email</th>
+                <th>Cameră</th>
+                <th>Tip</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Persoane</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Acțiuni</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var reservation in Model)
+            {
+                <tr>
+                    <td>@reservation.User?.FirstName @reservation.User?.LastName</td>
+                    <td>@reservation.User?.Email</td>
+                    <td>@reservation.Room?.Name</td>
+                    <td>@reservation.Room?.RoomTypeNavigation?.Name</td>
+                    <td>@reservation.CheckInDate.ToString("dd.MM.yyyy")</td>
+                    <td>@reservation.CheckOutDate.ToString("dd.MM.yyyy")</td>
+                    <td>@reservation.NumberOfGuests</td>
+                    <td>@reservation.TotalPrice.ToString("0.00") RON</td>
+                    <td>
+                        @if (reservation.Status == ReservationStatus.Pending)
+                        {
+                            <span class="badge bg-warning text-dark">În așteptare</span>
+                        }
+                        else if (reservation.Status == ReservationStatus.Confirmed)
+                        {
+                            <span class="badge bg-success">Confirmată</span>
+                        }
+                        else if (reservation.Status == ReservationStatus.Completed)
+                        {
+                            <span class="badge bg-primary">Finalizată</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-danger">Anulată</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="d-flex flex-column gap-2">
+                            @if (reservation.Status == ReservationStatus.Confirmed && reservation.CheckOutDate.Date <= DateTime.Today)
+                            {
+                                <form asp-action="Complete" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@reservation.Id" />
+                                    <button type="submit" class="btn btn-sm btn-primary">Finalizează</button>
+                                </form>
+                            }
+                            else if (reservation.Status == ReservationStatus.Confirmed)
+                            {
+                                <span class="text-muted small">Activă</span>
+                            }
+                            else if (reservation.Status == ReservationStatus.Completed)
+                            {
+                                <span class="text-muted small">Încheiată</span>
+                            }
+                            else if (reservation.Status == ReservationStatus.Pending)
+                            {
+                                <span class="text-muted small">Neplătită</span>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">Anulată</span>
+                            }
+                            <a asp-action="Delete" asp-route-id="@reservation.Id"
+                               class="btn btn-sm btn-danger">Șterge</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

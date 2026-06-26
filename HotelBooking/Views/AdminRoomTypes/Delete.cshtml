@@ -1,0 +1,46 @@
+﻿@model HotelBooking.Models.RoomType
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Șterge tip cameră";
+}
+
+<h2 class="mb-4 text-danger">Șterge tip cameră</h2>
+
+@if (Model.Rooms != null && Model.Rooms.Any())
+{
+    <div class="alert alert-danger">
+        Acest tip de cameră nu poate fi șters deoarece are camere asociate.
+    </div>
+}
+else
+{
+    <div class="alert alert-warning">
+        Ești sigur că vrei să ștergi acest tip de cameră?
+    </div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Nume:</strong> @Model.Name</p>
+        <p><strong>Descriere:</strong> @Model.Description</p>
+        <p><strong>Număr camere asociate:</strong> @(Model.Rooms?.Count ?? 0)</p>
+    </div>
+</div>
+
+@if (Model.Rooms == null || !Model.Rooms.Any())
+{
+    <form asp-action="Delete" method="post" class="mt-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <button type="submit" class="btn btn-danger">Confirmă ștergerea</button>
+        <a asp-action="Index" class="btn btn-secondary">Renunță</a>
+    </form>
+}
+else
+{
+    <div class="mt-3">
+        <a asp-action="Index" class="btn btn-secondary">Înapoi</a>
+    </div>
+}

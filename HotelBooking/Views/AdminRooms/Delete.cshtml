@@ -1,0 +1,30 @@
+﻿@model HotelBooking.Models.Room
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Șterge cameră";
+}
+
+<h2 class="mb-4 text-danger">Șterge cameră</h2>
+
+<div class="alert alert-warning">
+    Ești sigur că vrei să ștergi această cameră?
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Nume:</strong> @Model.Name</p>
+        <p><strong>Tip cameră:</strong> @Model.RoomTypeNavigation?.Name</p>
+        <p><strong>Preț / noapte:</strong> @Model.PricePerNight.ToString("0.00") RON</p>
+        <p><strong>Capacitate:</strong> @Model.Capacity</p>
+        <p><strong>Disponibilă:</strong> @(Model.IsAvailable ? "Da" : "Nu")</p>
+    </div>
+</div>
+
+<form asp-action="Delete" method="post" class="mt-3">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Confirmă ștergerea</button>
+    <a asp-action="Index" class="btn btn-secondary">Renunță</a>
+</form>

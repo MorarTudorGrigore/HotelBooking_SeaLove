@@ -1,0 +1,141 @@
+﻿@model HotelBooking.ViewModels.AdminDashboardViewModel
+
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Dashboard Admin";
+}
+
+<h2 class="mb-4">Dashboard Admin</h2>
+
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <form asp-action="Index" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" style="font-size:0.8rem; letter-spacing:1px; text-transform:uppercase;">
+                        De la
+                    </label>
+                    <input type="date" name="startDate" class="form-control"
+                           value="@Model.StartDate?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-4">
+                    <label class="form-label fw-semibold" style="font-size:0.8rem; letter-spacing:1px; text-transform:uppercase;">
+                        Până la
+                    </label>
+                    <input type="date" name="endDate" class="form-control"
+                           value="@Model.EndDate?.ToString("yyyy-MM-dd")" />
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-dark w-100">Filtrează</button>
+                </div>
+                <div class="col-md-2">
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100">Resetează</a>
+                </div>
+            </div>
+        </form>
+
+        @if (Model.StartDate.HasValue || Model.EndDate.HasValue)
+        {
+            <div class="mt-2" style="font-size:0.82rem; color:#8B6E4E;">
+                Statistici pentru:
+                <strong>@(Model.StartDate?.ToString("dd.MM.yyyy") ?? "început")</strong>
+                —
+                <strong>@(Model.EndDate?.ToString("dd.MM.yyyy") ?? "azi")</strong>
+            </div>
+        }
+    </div>
+</div>
+
+<div class="row g-3">
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Camere totale</h5>
+                <p class="display-6 mb-0">@Model.TotalRooms</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Camere disponibile</h5>
+                <p class="display-6 mb-0">@Model.AvailableRooms</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Rezervări totale</h5>
+                <p class="display-6 mb-0">@Model.TotalReservations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Rezervări confirmate</h5>
+                <p class="display-6 mb-0">@Model.ConfirmedReservations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Rezervări anulate</h5>
+                <p class="display-6 mb-0">@Model.CancelledReservations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Rezervări completate</h5>
+                <p class="display-6 mb-0">@Model.CompletedReservations</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Venit total încasat</h5>
+                <p class="display-6 mb-0">@Model.TotalRevenueFromCompletedReservations.ToString("0.00") RON</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Review-uri</h5>
+                <p class="display-6 mb-0">@Model.TotalReviews</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 d-flex">
+        <div class="card shadow-sm border-0 w-100">
+            <div class="card-body">
+                <h5 class="card-title">Top camere favorite</h5>
+                @if (Model.TopFavoriteRooms.Any())
+                {
+                    <ol class="mb-0 mt-2">
+                        @foreach (var room in Model.TopFavoriteRooms)
+                        {
+                            <li style="font-size:0.9rem; padding:4px 0;">
+                                <strong>@room.RoomName</strong>
+                                @if (!string.IsNullOrEmpty(room.RoomType))
+                                {
+                                    <span class="text-muted">(@room.RoomType)</span>
+                                }
+                                — @room.Count @(room.Count == 1 ? "favorit" : "favorite")
+                            </li>
+                        }
+                    </ol>
+                }
+                else
+                {
+                    <p class="text-muted mb-0 mt-2" style="font-size:0.9rem;">Nicio cameră salvată încă.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

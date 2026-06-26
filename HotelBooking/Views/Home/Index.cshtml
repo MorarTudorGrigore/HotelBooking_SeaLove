@@ -1,0 +1,274 @@
+﻿@{
+    ViewData["Title"] = "SeaLove Hotel";
+    ViewData["TransparentNav"] = true;
+    ViewData["BodyClass"] = "home-page";
+}
+
+<section class="hero-fullscreen">
+    <h1>SeaLove Hotel</h1>
+    <p>Experiențe de neuitat la malul mării</p>
+
+    <div class="search-box">
+        <form asp-controller="Rooms" asp-action="Index" method="get">
+            <div class="row g-3 align-items-end">
+                <div class="col-md-3">
+                    <label>Check-in</label>
+                    <div class="date-wrapper">
+                        <input type="date" name="CheckInDate" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <label>Check-out</label>
+                    <div class="date-wrapper">
+                        <input type="date" name="CheckOutDate" class="form-control" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <label>Persoane</label>
+                    <input type="number" name="Capacity" min="1" max="10" placeholder="1" class="form-control" />
+                </div>
+                <div class="col-md-2">
+                    <label>Tip cameră</label>
+                    <select name="RoomTypeId" class="form-select">
+                        <option value="">Toate</option>
+                        <option value="1">Single</option>
+                        <option value="2">Double</option>
+                        <option value="3">Suite</option>
+                    </select>
+                </div>
+                <div class="col-md-2">
+                    <button type="submit" class="btn btn-search w-100">Caută</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</section>
+
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <p class="section-title">Oferte speciale</p>
+        <div class="divider-gold"></div>
+        <p class="section-subtitle">Descoperă cele mai bune prețuri pentru sejurul tău</p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1571003123894-1f0594d2b5d9?w=600" alt="Early Bird" />
+                    <div class="offer-body">
+                        <span class="offer-tag">Rezervare anticipată</span>
+                        <h5>Early Bird — 15% reducere</h5>
+                        <p>Rezervă cu cel puțin 30 de zile înainte și beneficiezi de prețuri speciale.</p>
+                        <a asp-controller="Rooms" asp-action="Index" class="btn-link-gold">Rezervă acum</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1455587734955-081b22074882?w=600" alt="Long Stay" />
+                    <div class="offer-body">
+                        <span class="offer-tag">Sejur prelungit</span>
+                        <h5>Long Stay — 5 nopți la preț de 4</h5>
+                        <p>Rămâi mai mult și bucură-te de o noapte gratuită la orice tip de cameră.</p>
+                        <a asp-controller="Rooms" asp-action="Index" class="btn-link-gold">Rezervă acum</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="offer-card">
+                    <img src="https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=600" alt="Weekend" />
+                    <div class="offer-body">
+                        <span class="offer-tag">Escapadă de weekend</span>
+                        <h5>Pachet Weekend Special</h5>
+                        <p>Vineri—Duminică cu mic dejun inclus și acces la spa pentru doi.</p>
+                        <a asp-controller="Rooms" asp-action="Index" class="btn-link-gold">Rezervă acum</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="about-section py-5">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-md-6">
+                <p style="font-size:0.7rem; letter-spacing:3px; text-transform:uppercase; color:#8B6E4E; font-weight:600;">
+                    Despre noi
+                </p>
+                <h2 class="mb-3">Un refugiu la malul mării</h2>
+                <div class="divider-gold" style="margin: 0 0 1.5rem 0;"></div>
+                <p>
+                    SeaLove Hotel a fost conceput ca un spațiu în care confortul și natura se întâlnesc în mod armonios.
+                    Fiecare detaliu — de la arhitectura camerelor până la serviciile personalizate — a fost gândit
+                    pentru a crea experiențe memorabile.
+                </p>
+                <p>
+                    Oferim o gamă variată de cazări, de la camere single elegante până la suite spațioase cu vedere
+                    panoramică la mare. Toate rezervările sunt gestionate simplu, direct online, cu plată securizată prin Stripe.
+                </p>
+                <div class="mt-4 d-flex gap-4">
+                    <div>
+                        <div style="font-size:1.8rem; font-weight:300; color:#8B6E4E;">3+</div>
+                        <div style="font-size:0.75rem; letter-spacing:1px; color:#888;">Tipuri de camere</div>
+                    </div>
+                    <div>
+                        <div style="font-size:1.8rem; font-weight:300; color:#8B6E4E;">100%</div>
+                        <div style="font-size:0.75rem; letter-spacing:1px; color:#888;">Plată securizată</div>
+                    </div>
+                    <div>
+                        <div style="font-size:1.8rem; font-weight:300; color:#8B6E4E;">24/7</div>
+                        <div style="font-size:0.75rem; letter-spacing:1px; color:#888;">Suport clienți</div>
+                    </div>
+                </div>
+                <a asp-controller="Rooms" asp-action="Index" class="btn btn-outline-gold mt-4">
+                    Explorează camerele
+                </a>
+            </div>
+            <div class="col-md-6">
+                <img src="https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800"
+                     alt="About SeaLove" class="img-fluid" style="border-radius:2px;" />
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="rooms-section py-5">
+    <div class="container">
+        <p class="section-title">Camerele noastre</p>
+        <div class="divider-gold"></div>
+        <p class="section-subtitle">Confort și eleganță în fiecare detaliu</p>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="room-slide-card">
+                    <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=600" alt="Single" />
+                    <p class="offer-tag mt-2">Single</p>
+                    <h5>Camera 101</h5>
+                    <p>Confortabilă, ideală pentru sejururi solo sau de afaceri.</p>
+                    <p class="price">180 RON / noapte</p>
+                    <a asp-controller="Rooms" asp-action="Details" asp-route-id="1" class="btn-link-gold">
+                        Detalii & Rezervare
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="room-slide-card">
+                    <img src="https://images.unsplash.com/photo-1598928506311-c55ded91a20c?w=600" alt="Double" />
+                    <p class="offer-tag mt-2">Double</p>
+                    <h5>Camera 202</h5>
+                    <p>Modernă și spațioasă, perfectă pentru cupluri.</p>
+                    <p class="price">280 RON / noapte</p>
+                    <a asp-controller="Rooms" asp-action="Details" asp-route-id="2" class="btn-link-gold">
+                        Detalii & Rezervare
+                    </a>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="room-slide-card">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=600" alt="Suite" />
+                    <p class="offer-tag mt-2">Suite</p>
+                    <h5>Suite 301</h5>
+                    <p>Design elegant și dotări premium pentru experiențe deosebite.</p>
+                    <p class="price">450 RON / noapte</p>
+                    <a asp-controller="Rooms" asp-action="Details" asp-route-id="3" class="btn-link-gold">
+                        Detalii & Rezervare
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mt-5">
+            <a asp-controller="Rooms" asp-action="Index" class="btn-link-gold" style="font-size:0.85rem;">
+                Vezi toate camerele disponibile
+            </a>
+        </div>
+    </div>
+</section>
+
+
+<section class="py-5" style="background:#f9f7f4;">
+    <div class="container">
+        <p class="section-title">Experiențe</p>
+        <div class="divider-gold"></div>
+        <p class="section-subtitle">Mai mult decât o cameră — o experiență completă</p>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="experience-card">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=800" alt="Piscină" />
+                    <div class="exp-overlay">
+                        <h5>Piscină infinită</h5>
+                        <p>Relaxează-te cu priveliștea mării în față.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="experience-card">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800" alt="Restaurant" />
+                    <div class="exp-overlay">
+                        <h5>Restaurant & Bar</h5>
+                        <p>Bucătărie mediteraneană cu ingrediente locale proaspete.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="footer-main">
+    <div class="container">
+        <div class="row g-4 mb-4">
+            <div class="col-md-3">
+                <div style="font-size:1.2rem; font-weight:300; letter-spacing:4px; color:#fff; margin-bottom:1rem;">
+                    SEALOVE
+                </div>
+                <p style="font-size:0.82rem; line-height:1.8;">
+                    Hotelul tău de la malul mării.<br />
+                    Rezervări online 24/7.
+                </p>
+            </div>
+            <div class="col-md-3">
+                <h6>Navigare</h6>
+                <a asp-controller="Rooms" asp-action="Index">Camere disponibile</a>
+                <a asp-controller="Favorites" asp-action="Index">Favoritele mele</a>
+                <a asp-controller="Reservations" asp-action="MyReservations">Rezervările mele</a>
+            </div>
+            <div class="col-md-3">
+                <h6>Tipuri de camere</h6>
+                <a asp-controller="Rooms" asp-action="Index" asp-route-RoomTypeId="1">Single</a>
+                <a asp-controller="Rooms" asp-action="Index" asp-route-RoomTypeId="2">Double</a>
+                <a asp-controller="Rooms" asp-action="Index" asp-route-RoomTypeId="3">Suite</a>
+            </div>
+            <div class="col-md-3">
+                <h6>Contact</h6>
+                <a href="mailto:contact@sealove.ro">contact@sealove.ro</a>
+                <a href="#">+40 700 000 000</a>
+                <a href="#">Constanța, România</a>
+            </div>
+        </div>
+        <hr style="border-color:#333;" />
+    </div>
+</footer>
+<div class="footer-bottom">
+    &copy; 2026 SeaLove Hotel — Toate drepturile rezervate
+</div>
+
+@section Scripts {
+    <script>
+        window.addEventListener('scroll', function () {
+            const nav = document.querySelector('.navbar-transparent');
+            if (!nav) return;
+            if (window.scrollY > 80) {
+                nav.style.background = 'rgba(255,255,255,0.98)';
+                nav.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+                nav.querySelectorAll('.nav-link, .navbar-brand').forEach(el => el.style.color = '#333');
+            } else {
+                nav.style.background = 'transparent';
+                nav.style.boxShadow = 'none';
+                nav.querySelectorAll('.nav-link, .navbar-brand').forEach(el => el.style.color = '#fff');
+            }
+        });
+    </script>
+}

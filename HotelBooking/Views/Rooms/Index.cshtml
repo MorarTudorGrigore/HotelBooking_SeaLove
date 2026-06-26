@@ -1,0 +1,106 @@
+﻿@model HotelBooking.ViewModels.RoomFilterViewModel
+
+@{
+    ViewData["Title"] = "Camere";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Camere disponibile</h2>
+
+    <form asp-action="Index" method="get" class="row g-3 mb-4">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="col-md-3">
+            <label asp-for="CheckInDate" class="form-label">Check-in</label>
+            <input asp-for="CheckInDate" class="form-control" type="date" />
+            <span asp-validation-for="CheckInDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-3">
+            <label asp-for="CheckOutDate" class="form-label">Check-out</label>
+            <input asp-for="CheckOutDate" class="form-control" type="date" />
+            <span asp-validation-for="CheckOutDate" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for="Capacity" class="form-label">Persoane</label>
+            <input asp-for="Capacity" class="form-control" type="number" min="1" />
+        </div>
+
+        <div class="col-md-2">
+            <label asp-for="RoomTypeId" class="form-label">Tip cameră</label>
+            <select asp-for="RoomTypeId" class="form-select" asp-items="ViewBag.RoomTypes">
+                <option value="">Toate</option>
+            </select>
+        </div>
+
+        <div class="col-md-2 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Filtrează</button>
+        </div>
+    </form>
+
+    @if (!Model.Rooms.Any())
+    {
+        <div class="alert alert-info">
+            Nu există camere disponibile pentru filtrele selectate.
+        </div>
+    }
+    else
+    {
+        <div class="row">
+            @foreach (var room in Model.Rooms)
+            {
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow-sm">
+                        @if (!string.IsNullOrEmpty(room.ImageUrl))
+                        {
+                            <img src="@room.ImageUrl" class="card-img-top" alt="@room.Name" style="height: 220px; object-fit: cover;" />
+                        }
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title">@room.Name</h5>
+
+                            @if (room.RoomTypeNavigation != null)
+                            {
+                                <p class="card-text mb-1">
+                                    <strong>Tip:</strong> @room.RoomTypeNavigation.Name
+                                </p>
+                            }
+
+                            <p class="card-text mb-1">
+                                <strong>Capacitate:</strong> @room.Capacity persoane
+                            </p>
+
+                            <p class="card-text mb-3">
+                                <strong>Preț:</strong> @room.PricePerNight.ToString("0.00") RON / noapte
+                            </p>
+
+                            <div class="mt-auto d-flex gap-2">
+                                <a asp-action="Details"
+                                       asp-route-id="@room.Id"
+                                       asp-route-checkInDate="@(Model.CheckInDate?.ToString("yyyy-MM-dd"))"
+                                       asp-route-checkOutDate="@(Model.CheckOutDate?.ToString("yyyy-MM-dd"))"
+                                       class="btn btn-outline-dark btn-sm">
+                                    Vezi detalii
+                                </a>
+
+                                <a asp-controller="Reservations"
+                                       asp-action="Create"
+                                       asp-route-roomId="@room.Id"
+                                       asp-route-checkInDate="@(Model.CheckInDate?.ToString("yyyy-MM-dd"))"
+                                       asp-route-checkOutDate="@(Model.CheckOutDate?.ToString("yyyy-MM-dd"))"
+                                       class="btn btn-primary btn-sm">
+                                    Rezervă
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

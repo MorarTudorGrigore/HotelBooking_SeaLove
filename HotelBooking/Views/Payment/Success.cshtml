@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "Plată reușită";
+}
+
+<div class="container mt-5" style="max-width: 700px;">
+    <div class="alert alert-success">
+        Plata a fost procesată. Rezervarea ta va fi confirmată automat.
+    </div>
+
+    @if (ViewBag.ReservationId != null)
+    {
+        <p><strong>ID rezervare:</strong> @ViewBag.ReservationId</p>
+    }
+
+    @if (ViewBag.RoomName != null)
+    {
+        <p><strong>Cameră:</strong> @ViewBag.RoomName</p>
+    }
+
+    <a asp-controller="Reservations" asp-action="MyReservations" class="btn btn-primary">
+        Vezi rezervările mele
+    </a>
+</div>

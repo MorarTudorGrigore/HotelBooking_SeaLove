@@ -1,0 +1,85 @@
+﻿@model IEnumerable<HotelBooking.Models.Favorite>
+
+@{
+    ViewData["Title"] = "Favoritele mele";
+}
+
+<div class="container mt-5" style="max-width: 1100px;">
+    <div class="mb-5">
+        <h2 style="font-weight:300; letter-spacing:1px;">Favoritele mele</h2>
+        <div style="width:40px; height:2px; background:#8B6E4E; margin-top:0.5rem;"></div>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="text-center py-5">
+            <div style="font-size:3rem; margin-bottom:1rem;">♡</div>
+            <h5 style="font-weight:300; color:#888;">Nu ai salvat încă nicio cameră la favorite.</h5>
+            <p class="text-muted" style="font-size:0.9rem;">
+                Explorează camerele noastre și apasă "Adaugă la favorite" pentru a le salva aici.
+            </p>
+            <a asp-controller="Rooms" asp-action="Index"
+               class="btn mt-3"
+               style="background:#8B6E4E; color:#fff; letter-spacing:1.5px; font-size:0.82rem; text-transform:uppercase; border-radius:2px; padding: 10px 28px;">
+                Explorează camere
+            </a>
+        </div>
+    }
+    else
+    {
+        <div class="row g-4">
+            @foreach (var favorite in Model)
+            {
+                <div class="col-md-4">
+                    <div class="card border-0 shadow-sm h-100" style="border-radius:4px; overflow:hidden;">
+                        @if (!string.IsNullOrEmpty(favorite.Room?.ImageUrl))
+                        {
+                            <img src="@favorite.Room.ImageUrl"
+                                 alt="@favorite.Room.Name"
+                                 style="height:220px; object-fit:cover; width:100%;" />
+                        }
+                        <div class="card-body p-4">
+                            @if (favorite.Room?.RoomTypeNavigation != null)
+                            {
+                                <p style="font-size:0.7rem; letter-spacing:2px; text-transform:uppercase; color:#8B6E4E; font-weight:600; margin-bottom:4px;">
+                                    @favorite.Room.RoomTypeNavigation.Name
+                                </p>
+                            }
+                            <h5 style="font-weight:400; margin-bottom:0.5rem;">@favorite.Room?.Name</h5>
+                            <p class="text-muted" style="font-size:0.85rem; margin-bottom:1rem;">
+                                @favorite.Room?.Description
+                            </p>
+                            <div class="d-flex justify-content-between align-items-center mb-3">
+                                <span style="font-size:0.85rem;">
+                                    👥 @favorite.Room?.Capacity persoane
+                                </span>
+                                <span style="color:#8B6E4E; font-weight:600; font-size:0.9rem;">
+                                    @favorite.Room?.PricePerNight.ToString("0.00") RON / noapte
+                                </span>
+                            </div>
+                            <div class="d-flex gap-2">
+                                <a asp-controller="Rooms"
+                                   asp-action="Details"
+                                   asp-route-id="@favorite.RoomId"
+                                   class="btn btn-sm flex-grow-1"
+                                   style="background:#8B6E4E; color:#fff; font-size:0.78rem; letter-spacing:1px; text-transform:uppercase; border-radius:2px;">
+                                    Vezi detalii
+                                </a>
+                                <form asp-action="Remove" method="post">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@favorite.Id" />
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-danger"
+                                            style="font-size:0.78rem; border-radius:2px;"
+                                            title="Elimină din favorite">
+                                        ♡ Elimină
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
